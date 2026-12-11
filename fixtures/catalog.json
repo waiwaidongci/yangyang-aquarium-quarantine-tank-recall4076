@@ -1,0 +1,41 @@
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "tank-west-a",
+      "zone": "west",
+      "circuit": "line-a",
+      "approved_groups": [
+        "juvenile-fresh"
+      ],
+      "space": 8,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    },
+    {
+      "id": "tank-west-b",
+      "zone": "west",
+      "circuit": "line-b",
+      "approved_groups": [
+        "reef-display"
+      ],
+      "space": 8,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    },
+    {
+      "id": "bad-tank",
+      "zone": "west",
+      "circuit": "line-b",
+      "approved_groups": [
+        "reef-display"
+      ],
+      "space": 0,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    }
+  ]
+}

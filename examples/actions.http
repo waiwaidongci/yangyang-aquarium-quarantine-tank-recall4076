@@ -1,0 +1,136 @@
+@base = http://127.0.0.1:20007
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-aquarium-holding-inventory
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "tank-west-a",
+      "zone": "west",
+      "circuit": "line-a",
+      "approved_groups": [
+        "juvenile-fresh"
+      ],
+      "space": 8,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    },
+    {
+      "id": "tank-west-b",
+      "zone": "west",
+      "circuit": "line-b",
+      "approved_groups": [
+        "reef-display"
+      ],
+      "space": 8,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    },
+    {
+      "id": "bad-tank",
+      "zone": "west",
+      "circuit": "line-b",
+      "approved_groups": [
+        "reef-display"
+      ],
+      "space": 0,
+      "ready_at": 1796847400,
+      "bookable_until": 1796854400,
+      "view_cost": 2
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-holding-capacity
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "expected_version": 0,
+  "reason": "核对过的交班清单"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/measure-aquarium-circuit-status
+Content-Type: application/json
+
+{
+  "stream": "operator-round",
+  "inventory_version": 1,
+  "revision": 1,
+  "observed_at": 1796846400,
+  "measurements": [
+    {
+      "event": "counter-tank-west-a",
+      "kind": "tank",
+      "tank": "tank-west-a",
+      "occupied": 0,
+      "cohort": "empty"
+    },
+    {
+      "event": "counter-tank-west-b",
+      "kind": "tank",
+      "tank": "tank-west-b",
+      "occupied": 0,
+      "cohort": "empty"
+    },
+    {
+      "event": "control-line-a",
+      "kind": "circuit",
+      "circuit": "line-a",
+      "closed": false
+    },
+    {
+      "event": "control-line-b",
+      "kind": "circuit",
+      "circuit": "line-b",
+      "closed": false
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recall-quarantine-tanks
+Content-Type: application/json
+
+{
+  "request_id": "original-plan",
+  "stream": "operator-round",
+  "deadline": 1796848000,
+  "placements": [
+    {
+      "cohort": "first-group",
+      "group": "juvenile-fresh",
+      "space": 5,
+      "available_zone": "west",
+      "end_at": 1796851400
+    },
+    {
+      "cohort": "second-group",
+      "group": "reef-display",
+      "space": 6,
+      "available_zone": "west",
+      "end_at": 1796852400
+    }
+  ]
+}
