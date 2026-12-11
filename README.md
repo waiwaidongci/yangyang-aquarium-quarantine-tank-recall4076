@@ -48,6 +48,7 @@ service/             业务服务包
     observations.py    Ingest ordered, immutable snapshots of measurements made during one operation.
     tank_matching.py   Assign externally classified aquarium holding requests to independent tank circuits.
     workflow.py        Connect measured operation evidence to incident reports and live decisions.
+    relocation.py      Freeze a pump-stop shift, corroborate counts and rent Pareto-optimal backup tanks.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入
 docs/                API、运维与业务操作步骤
